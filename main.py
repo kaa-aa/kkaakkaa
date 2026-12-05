@@ -105,29 +105,29 @@ if (!p.getElementById('tos')) {
     o.innerHTML = '';
     const stacks = [{bx:11,by:20,count:6,trapIdx:-1},{bx:48,by:10,count:7,trapIdx:5}];
     let rem = 13;
-    const warn = `<svg width="24" height="22" viewBox="0 0 24 22"><polygon points="12,1 23,21 1,21" fill="#D97736" stroke="#8C4A27" stroke-width="1.5"/><text x="12" y="18" text-anchor="middle" font-size="13" font-weight="900" fill="#2B1B12">!</text></svg>`;
+    const warn = `<svg width="24" height="22" viewBox="0 0 24 22"><polygon points="12,1 23,21 1,21" fill="#FFD166" stroke="#D90429" stroke-width="1.5"/><text x="12" y="18" text-anchor="middle" font-size="13" font-weight="900" fill="#D90429">!</text></svg>`;
     stacks.forEach((st, si) => {
       for (let i = 0; i < st.count; i++) {
         setTimeout(() => {
           const w = p.createElement('div');
           const hasTrap = (i === st.trapIdx);
-          w.style.cssText = `position:fixed;left:${st.bx+i*1.4}%;top:${st.by+i*2.6}%;z-index:${1000000+si*20+i};width:330px;background:#EBE7DF;border:3px solid #2A4B8D;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.35);font-family:sans-serif;overflow:hidden`;
-          w.innerHTML = `<div style="background:linear-gradient(180deg,#3B66B8,#1E3C78);color:#FFF;padding:6px 10px;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:14px">${warn}<span>동의 오류</span>${warn}</div>
+          w.style.cssText = `position:fixed;left:${st.bx+i*1.4}%;top:${st.by+i*2.6}%;z-index:${1000000+si*20+i};width:330px;background:#FFF0F5;border:3px solid #FF5D8F;border-radius:12px;box-shadow:0 8px 20px rgba(255,93,143,.3);font-family:sans-serif;overflow:hidden`;
+          w.innerHTML = `<div style="background:linear-gradient(180deg,#FF85A1,#FF5D8F);color:#FFF;padding:6px 10px;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:14px">${warn}<span>동의 오류</span>${warn}</div>
             <div style="padding:26px 16px 20px;text-align:center">
-              <div style="color:#222;font-size:14px;font-weight:600;margin-bottom:24px">ErrorCode:Kiai Ga Tarinai</div>
+              <div style="color:#C9184A;font-size:15px;font-weight:700;margin-bottom:24px">ErrorCode:209209</div>
               <div style="display:flex;justify-content:center;gap:14px">
-                <button class="cxl" style="min-width:96px;padding:7px 16px;background:linear-gradient(180deg,#FFF,#DFDCD6);border:2px solid #7A7A7A;border-radius:6px;color:#222;font-weight:700;font-size:13.5px;cursor:pointer">닫기</button>
-                ${hasTrap ? '<button class="trp" style="min-width:104px;padding:7px 16px;background:linear-gradient(180deg,#FFE8EC,#F5B8C4);border:2px solid #C85A6E;border-radius:6px;color:#222;font-weight:800;font-size:13.5px;cursor:pointer">동의 안 함</button>' : ''}
+                <button class="cxl" style="min-width:96px;padding:7px 16px;background:linear-gradient(180deg,#FFF,#FFE5EC);border:2px solid #FF85A1;border-radius:8px;color:#C9184A;font-weight:800;font-size:13.5px;cursor:pointer">닫기</button>
+                ${hasTrap ? '<button class="trp" style="min-width:104px;padding:7px 16px;background:linear-gradient(180deg,#FF758F,#E63946);border:2px solid #C9184A;border-radius:8px;color:#FFF;font-weight:800;font-size:13.5px;cursor:pointer">동의 안 함</button>' : ''}
               </div>
             </div>`;
           w.querySelector('.cxl').onclick = () => {
             w.remove(); rem--;
             if (rem <= 0) {
-              o.innerHTML = `<div style="width:350px;background:#EBE7DF;border:3px solid #2A4B8D;border-radius:10px;box-shadow:0 14px 32px rgba(0,0,0,.35);overflow:hidden;text-align:center">
-                <div style="background:linear-gradient(180deg,#3B66B8,#1E3C78);color:#FFF;padding:8px 12px;font-weight:800;font-size:15px">👘 최종 동의 확인</div>
+              o.innerHTML = `<div style="width:350px;background:#FFF0F5;border:3px solid #FF5D8F;border-radius:14px;box-shadow:0 14px 32px rgba(255,93,143,.35);overflow:hidden;text-align:center">
+                <div style="background:linear-gradient(180deg,#FF85A1,#FF5D8F);color:#FFF;padding:8px 12px;font-weight:800;font-size:15px">👘 최종 동의 확인</div>
                 <div style="padding:28px 20px 22px">
-                  <div style="color:#222;font-size:15px;font-weight:700;margin-bottom:22px">모든 오류 창을 닫았습니다! 동의하시겠습니까?</div>
-                  <button id="fin" style="padding:10px 28px;background:linear-gradient(180deg,#FFF,#DFDCD6);border:2px solid #2A4B8D;border-radius:8px;color:#1E3C78;font-weight:800;font-size:15px;cursor:pointer">동의 한다</button>
+                  <div style="color:#C9184A;font-size:15px;font-weight:700;margin-bottom:22px">모든 오류 창을 닫았습니다! 동의하시겠습니까?</div>
+                  <button id="fin" style="padding:10px 28px;background:linear-gradient(180deg,#FF85A1,#FF5D8F);border:none;border-radius:99px;color:#FFF;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 4px 12px rgba(255,93,143,.35)">동의 한다</button>
                 </div>
               </div>`;
               o.querySelector('#fin').onclick = () => o.remove();
