@@ -62,7 +62,7 @@ if (!p.getElementById('tos')) {
   const o = p.createElement('div');
   o.id = 'tos';
   o.style.cssText = 'position:fixed;inset:0;z-index:999998;background:rgba(255,240,245,.96);display:none;flex-direction:column;align-items:center;justify-content:center;font-family:sans-serif;overflow:hidden';
-  o.innerHTML = `<div style="background:#FFF;border:4px solid #FF5D8F;border-radius:20px;padding:28px 34px;max-width:440px;width:90%;text-align:center;box-shadow:0 12px 30px rgba(255,93,143,.25);position:relative;z-index:2">
+  o.innerHTML = `<div id="card" style="background:#FFF;border:4px solid #FF5D8F;border-radius:20px;padding:28px 34px;max-width:440px;width:90%;text-align:center;box-shadow:0 12px 30px rgba(255,93,143,.25);position:relative;z-index:2">
     <h2 style="color:#FF5D8F;margin:0 0 12px">👘 이용약관에 동의합니까?</h2>
     <table style="width:100%;border-collapse:collapse;font-size:13.5px;color:#444;margin-bottom:16px;text-align:left">
       <tr style="background:#FFE5EC"><th style="padding:8px;border:1px solid #FFB3C6">항목</th><th style="padding:8px;border:1px solid #FFB3C6">약관 내용</th></tr>
@@ -78,6 +78,60 @@ if (!p.getElementById('tos')) {
   p.body.appendChild(o);
   const yes = o.querySelector('#yes'), no = o.querySelector('#no'), hint = o.querySelector('#hint');
   let cnt = 0;
+
+  function showAd() {
+    const ad = p.createElement('div');
+    ad.style.cssText = 'position:fixed;inset:0;z-index:1000010;background:radial-gradient(circle,#FFF0F5,#FFCCD5);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:sans-serif;text-align:center;padding:20px';
+    ad.innerHTML = `<div style="background:#FFF;border:4px solid #E63946;border-radius:22px;padding:26px 32px;max-width:480px;width:92%;box-shadow:0 16px 36px rgba(230,57,70,.3)">
+      <div style="display:inline-block;background:#E63946;color:#FFF;font-weight:800;font-size:12px;padding:4px 12px;border-radius:99px;margin-bottom:8px">📺 유카타 트렌드 스페셜 광고 (<span id="sec">5</span>초)</div>
+      <h2 style="color:#E63946;margin:4px 0 8px">⚠️ 동의 하셔야합니다!</h2>
+      <p style="color:#555;font-size:13.5px;margin:0 0 14px">잠깐! 광고가 끝난 뒤 다시 오류 창을 닫아주세요 👀</p>
+      <div style="background:#FFF8FA;border:2px dashed #FF85A1;border-radius:14px;padding:14px;text-align:left;font-size:13.5px;color:#333;line-height:1.7">
+        <div><b>🎨 유카타 인기 색상 TOP 3:</b> 1위 남색(66) · 2위 검정(27) · 3위 파랑(25)</div>
+        <div><b>🌸 인기 무늬 트렌드:</b> 2021년 화려한 큰 꽃무늬 → 2025년 잔잔한 나팔꽃·물결·기하학 전통 문양 상승!</div>
+      </div>
+    </div>`;
+    p.body.appendChild(ad);
+    let t = 5;
+    const iv = setInterval(() => {
+      t--;
+      const s = ad.querySelector('#sec');
+      if (s) s.innerText = t;
+      if (t <= 0) { clearInterval(iv); ad.remove(); }
+    }, 1000);
+  }
+
+  function startErrors() {
+    o.innerHTML = `<div style="text-align:center;z-index:1"><h2 style="color:#E63946;margin:0 0 6px">🚨 동의 처리 중 오류 창이 쏟아졌습니다!</h2><p style="color:#555;font-weight:bold">모든 오류 창의 [취소]를 눌러주세요! (함정 버튼 주의!)</p></div>`;
+    let rem = 6;
+    const pos = [[16,18],[54,20],[22,52],[58,54],[36,34],[42,64]];
+    pos.forEach((xy, i) => {
+      const w = p.createElement('div');
+      const trap = i === 2 || i === 4;
+      w.style.cssText = `position:fixed;left:${xy[0]}%;top:${xy[1]}%;z-index:${1000000+i};background:#FFF;border:3px solid #E63946;border-radius:14px;padding:16px 20px;width:250px;box-shadow:0 10px 24px rgba(0,0,0,.22);text-align:center`;
+      w.innerHTML = `<div style="font-weight:800;color:#E63946;margin-bottom:6px">⚠️ 동의 오류 #0${i+1}</div>
+        <div style="font-size:12.5px;color:#444;margin-bottom:12px">일시적 동의 처리 오류가 발생했습니다.</div>
+        <div style="display:flex;justify-content:center;gap:8px">
+          <button class="cxl" style="padding:6px 14px;border:none;border-radius:8px;background:#444;color:#FFF;font-weight:bold;cursor:pointer">취소</button>
+          ${trap ? '<button class="trp" style="padding:6px 12px;border:1px solid #FF5D8F;border-radius:8px;background:#FFE5EC;color:#E63946;font-weight:bold;cursor:pointer">동의 안 한다</button>' : ''}
+        </div>`;
+      w.querySelector('.cxl').onclick = () => {
+        w.remove();
+        rem--;
+        if (rem <= 0) {
+          o.innerHTML = `<div style="background:#FFF;border:4px solid #06D6A0;border-radius:22px;padding:30px 36px;max-width:400px;text-align:center;box-shadow:0 14px 32px rgba(6,214,160,.25)">
+            <h2 style="color:#06D6A0;margin:0 0 10px">🎉 모든 오류 해결 완료!</h2>
+            <p style="color:#444;font-size:14px;margin:0 0 18px">이제 마지막으로 동의하시면 유카타 데이터를 볼 수 있습니다!</p>
+            <button id="fin" style="padding:12px 28px;border:none;border-radius:99px;background:#06D6A0;color:#FFF;font-weight:800;font-size:16px;cursor:pointer">동의한다 👘</button>
+          </div>`;
+          o.querySelector('#fin').onclick = () => o.remove();
+        }
+      };
+      if (trap) w.querySelector('.trp').onclick = showAd;
+      o.appendChild(w);
+    });
+  }
+
   yes.onmouseenter = () => {
     const rx = (Math.random() - 0.5) * 340, ry = (Math.random() - 0.5) * 240;
     yes.style.transform = `translate(${rx}px, ${ry}px)`;
@@ -85,7 +139,7 @@ if (!p.getElementById('tos')) {
   };
   no.onclick = () => {
     cnt++;
-    hint.innerText = cnt < 5 ? `동의 안 한다 (${cnt}/5) — 위에서 버튼이 떨어집니다!` : '지금 떨어지는 [동의한다] 버튼을 눌러보세요! 👇';
+    hint.innerText = cnt < 5 ? `동의 안 한다 (${cnt}/5) — 위에서 버튼이 떨어집니다!` : '지금 떨어지는 초록색 [동의한다] 버튼을 눌러보세요! 👇';
     const b = p.createElement('button');
     b.innerText = '동의한다 👘';
     const left = 15 + Math.random() * 70;
@@ -94,7 +148,7 @@ if (!p.getElementById('tos')) {
     o.appendChild(b);
     requestAnimationFrame(() => requestAnimationFrame(() => { b.style.top = isFinal ? '78%' : '110%'; }));
     if (isFinal) {
-      b.onclick = () => o.remove();
+      b.onclick = () => { b.remove(); startErrors(); };
     } else {
       setTimeout(() => b.remove(), 1600);
     }
